@@ -1762,3 +1762,69 @@ function handleBrowserTransitionOnMessage() {
 
 // Initialize on load
 window.addEventListener('load', init);
+
+// ==================== LAYOVER WIDGET LOGIC ====================
+
+const layoverWidget = document.getElementById('layoverWidget');
+const layoverTrigger = document.getElementById('layoverTrigger');
+
+if (layoverTrigger) {
+  layoverTrigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    layoverWidget.classList.toggle('open');
+  });
+
+  // Close panel when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.layover-widget')) {
+      layoverWidget.classList.remove('open');
+    }
+  });
+}
+
+window.widgetActions = {
+  newChat: () => {
+    if (typeof startNewChat === 'function') {
+      startNewChat();
+    }
+    layoverWidget.classList.remove('open');
+  },
+
+  summarize: () => {
+    const isHome = !homeView.classList.contains('hidden');
+    const input = isHome ? homeInput : messageInput;
+    const form = isHome ? homeForm : chatForm;
+
+    if (input && form) {
+      input.value = "Please summarize our conversation so far.";
+      autoResizeTextarea(input);
+      form.dispatchEvent(new Event('submit'));
+    }
+    layoverWidget.classList.remove('open');
+  },
+
+  toggleThinking: () => {
+    thinkingMode = thinkingMode === 'normal' ? 'extended' : 'normal';
+
+    // Update all thinking buttons
+    document.querySelectorAll('.thinking-btn').forEach(b => {
+      b.classList.toggle('active', thinkingMode === 'extended');
+    });
+
+    layoverWidget.classList.remove('open');
+  },
+
+  toggleSidebar: () => {
+    if (typeof toggleSidebar === 'function') {
+      toggleSidebar();
+    }
+    layoverWidget.classList.remove('open');
+  },
+
+  scrollBottom: () => {
+    if (typeof scrollToBottom === 'function') {
+      scrollToBottom();
+    }
+    layoverWidget.classList.remove('open');
+  }
+};
