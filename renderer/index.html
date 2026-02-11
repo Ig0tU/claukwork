@@ -326,6 +326,56 @@
     </button>
   </div>
 
+  <!-- Layover Widget -->
+  <div class="layover-widget" id="layoverWidget">
+    <div class="layover-panel" id="layoverPanel">
+      <div class="layover-header">Quick Actions</div>
+      <div class="layover-actions">
+        <button onclick="widgetActions.newChat()" title="Start a new conversation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>New Chat</span>
+        </button>
+        <button onclick="widgetActions.summarize()" title="Summarize the current chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <line x1="9" y1="10" x2="15" y2="10"></line>
+            <line x1="9" y1="14" x2="13" y2="14"></line>
+          </svg>
+          <span>Summarize</span>
+        </button>
+        <button onclick="widgetActions.toggleThinking()" title="Toggle extended thinking mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Toggle Thinking</span>
+        </button>
+        <button onclick="widgetActions.toggleSidebar()" title="Toggle progress sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="15" y1="3" x2="15" y2="21"></line>
+          </svg>
+          <span>Toggle Sidebar</span>
+        </button>
+        <button onclick="widgetActions.scrollBottom()" title="Scroll to latest messages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+            <polyline points="6 15 12 21 18 15"></polyline>
+          </svg>
+          <span>Scroll to Bottom</span>
+        </button>
+      </div>
+    </div>
+    <button class="layover-trigger" id="layoverTrigger" title="Open actions menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+      </svg>
+    </button>
+  </div>
+
   <script src="renderer.js"></script>
 </body>
 </html>
